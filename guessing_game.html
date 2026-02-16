@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Guessing Game with Hints</title>
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 0;
+        }
+
+        .game-box {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            padding: 30px;
+            border-radius: 20px;
+            width: 380px;
+            color: white;
+            box-shadow: 0 15px 25px rgba(0,0,0,0.3);
+            animation: fadeIn 1s ease-in-out;
+        }
+
+        h2 {
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 10px;
+            width: 75%;
+            border-radius: 25px;
+            border: none;
+            outline: none;
+            text-align: center;
+            margin-top: 15px;
+            font-size: 16px;
+        }
+
+        button {
+            padding: 10px 18px;
+            margin: 10px 5px;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .submit-btn {
+            background: #00f2fe;
+            color: black;
+        }
+
+        .restart-btn {
+            background: #ff4e50;
+            color: white;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.4);
+        }
+
+        #message {
+            font-weight: bold;
+            margin-top: 15px;
+            font-size: 18px;
+            min-height: 24px;
+        }
+
+        #hint {
+            margin-top: 10px;
+            font-style: italic;
+            opacity: 0.9;
+        }
+
+        @keyframes fadeIn {
+            from {opacity: 0; transform: translateY(-20px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+    </style>
+</head>
+<body>
+
+<div class="game-box">
+    <h2>🎯 Guess the Word</h2>
+    <p>You have 5 attempts!</p>
+    
+    <input type="text" id="guessInput" placeholder="Type your guess here">
+    <br>
+    <button class="submit-btn" onclick="checkGuess()">Submit</button>
+    <button class="restart-btn" onclick="restartGame()">Restart</button>
+    
+    <p id="message"></p>
+    <p id="hint"></p>
+</div>
+
+<script>
+    const words = [
+        {
+            word: "python",
+            hints: ["It is a programming language.", "It is named after a comedy group.", "It is popular for beginners."]
+        },
+        {
+            word: "volleyball",
+            hints: ["It is a sport.", "You hit a ball over a net.", "There are usually 6 players per team."]
+        },
+        {
+            word: "computer",
+            hints: ["It is an electronic device.", "It processes data.", "You are probably using one now."]
+        }
+    ];
+
+    let selectedWord;
+    let attemptsLeft;
+    let hintIndex;
+
+    function startGame() {
+        const randomIndex = Math.floor(Math.random() * words.length);
+        selectedWord = words[randomIndex];
+        attemptsLeft = 5;
+        hintIndex = 0;
+        document.getElementById("message").textContent = "";
+        document.getElementById("hint").textContent = "Hint: " + selectedWord.hints[hintIndex];
+        document.getElementById("guessInput").value = "";
+    }
+
+    function checkGuess() {
+        const userGuess = document.getElementById("guessInput").value.toLowerCase();
+
+        if (!userGuess) {
+            document.getElementById("message").textContent = "⚠ Please enter a guess!";
+            return;
+        }
+
+        if (userGuess === selectedWord.word) {
+            document.getElementById("message").textContent = "🎉 Correct! You win!";
+            return;
+        } else {
+            attemptsLeft--;
+            if (attemptsLeft > 0) {
+                document.getElementById("message").textContent = "❌ Wrong! Attempts left: " + attemptsLeft;
+                if (hintIndex < selectedWord.hints.length - 1) {
+                    hintIndex++;
+                    document.getElementById("hint").textContent = "Hint: " + selectedWord.hints[hintIndex];
+                }
+            } else {
+                document.getElementById("message").textContent = "😢 Game Over! The word was: " + selectedWord.word;
+            }
+        }
+
+        document.getElementById("guessInput").value = "";
+    }
+
+    function restartGame() {
+        startGame();
+    }
+
+    startGame();
+</script>
+
+</body>
+</html>
